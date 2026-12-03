@@ -15,6 +15,13 @@ if (${CAPD_ENABLE_MULTIPRECISION})
 
 endif()
 
+# Speed of the interval arithmetic in typical CAPD computations (linear algebra, maps, rigorous ODE integration).
+# Does not need MPFR. compare_benchmark.py puts the results of several builds (one per CAPD_INTERVAL_TYPE) side by side.
+add_executable(IntervalBenchmark intervalBenchmark.cpp)
+target_link_libraries(IntervalBenchmark capd)
+# quick version (a few seconds); the full version: IntervalBenchmark --full
+add_test(NAME IntervalBenchmarkQuick COMMAND IntervalBenchmark --quick --csv ${CMAKE_CURRENT_BINARY_DIR}/benchmark_${CAPD_INTERVAL_TYPE}.csv)
+
 # The old gtest based tests (they are not maintained and need the gtest library)
 option(CAPD_BUILD_LEGACY_INTERVAL_GTESTS "Build the old gtest based tests of intervals" OFF)
 if (CAPD_BUILD_LEGACY_INTERVAL_GTESTS)
