@@ -6,4 +6,4 @@ cmake-build*
 /capdMake/docs/html/
 /capdExt/tight/*
 /capdAlg/unitTests/intervals/results
-/capdExt/tight/.cpm
+/capdExt/tight/.cpm/*
