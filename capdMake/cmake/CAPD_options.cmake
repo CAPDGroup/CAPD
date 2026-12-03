@@ -10,9 +10,9 @@ endif()
 
 option(CAPD_ENABLE_MULTIPRECISION "Activate/decactivate multiprecision support in CAPD" OFF)
 
-set(CAPD_INTERVAL_TYPE "FILIB" CACHE STRING "Select interval type (NATIVE, FILIB, CXSC, TIGHT)")
+set(CAPD_INTERVAL_TYPE "TIGHT" CACHE STRING "Select interval type (TIGHT, FILIB, CXSC, NATIVE); default TIGHT (correctly rounded)")
 
-set_property(CACHE CAPD_INTERVAL_TYPE PROPERTY STRINGS "NATIVE" "FILIB" "CXSC" "TIGHT")
+set_property(CACHE CAPD_INTERVAL_TYPE PROPERTY STRINGS "TIGHT" "FILIB" "CXSC" "NATIVE")
 
 # TIGHT intervals (correctly rounded, https://gitlab.com/minimize-solve/tight), used when CAPD_INTERVAL_TYPE=TIGHT.
 # TIGHT is a git submodule in capdExt/tight; it is downloaded automatically at the configuration step if it is missing

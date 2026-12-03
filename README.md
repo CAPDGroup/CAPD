@@ -35,6 +35,13 @@ Options that can be passed to cmake:
 * `-DCAPD_ENABLE_MULTIPRECISION=ON` - enable multiprecision support,
 * `-DCAPD_BUILD_ALL=ON` - include tests and example programs into build, 
 * `-DCAPD_BUILD_EXAMPLES=ON` - include example programs into build. In order to build and launch tests, look into section "Building and executing tests".
+* `-DCAPD_INTERVAL_TYPE=<type>` - interval arithmetic used as `capd::interval`:
+  * `TIGHT` (default) - correctly rounded intervals ([TIGHT](https://gitlab.com/minimize-solve/tight), git submodule `capdExt/tight`, downloaded at the configuration step; needs C++20 and git),
+  * `FILIB` - filib++ (shipped in `capdExt/filibsrc`),
+  * `CXSC` - C-XSC (shipped in `capdExt/cxsc-2-5-4`),
+  * `NATIVE` - CAPD's own interval template, no external library.
+
+  Every interval type needs its own build directory. The speed of the interval types can be compared with the `IntervalBenchmark` test (see `capdAlg/unitTests/intervals`).
 
 For detailed decription on how to build the library see
 
