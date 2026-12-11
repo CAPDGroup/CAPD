@@ -15,9 +15,9 @@
 // distributed under the terms of the GNU General Public License.
 // Consult  http://capd.ii.uj.edu.pl/ for details.
 
-//#define BOOST_TEST_MODULE sinTest
 #include "compare.h"
-BOOST_AUTO_TEST_SUITE(sinSuite)
+TEST_SUITE_BEGIN("sinSuite");
+namespace sinSuite {
 
 std::vector<double> computeSinDer(MapType::VectorType & u){
   double x = u[0].leftBound();
@@ -32,7 +32,7 @@ std::vector<double> computeSinDer(MapType::VectorType & u){
   return std::vector<double> (r,r+sizeof(r)/sizeof(double));
 }
 
-BOOST_AUTO_TEST_CASE(xsin)
+TEST_CASE("xsin")
 {
   std::string txt = "var:x,y;fun:sin(x*y);",
               msg = "Function \"" + txt + "\"  x = " ;
@@ -68,7 +68,7 @@ void _f(Node /*t*/, Node in[], int /*dimIn*/, Node out[], int /*dimOut*/, Node /
   out[0] = -sin(-in[0]*in[1]);
 }
 
-BOOST_AUTO_TEST_CASE(xsinnode)
+TEST_CASE("xsinnode")
 {
   std::string msg = "Function \"-sin(-x*y)\"  x = " ;
   MapType f(_f,2,1,0,5);
@@ -90,4 +90,5 @@ BOOST_AUTO_TEST_CASE(xsinnode)
   compareResults(expected, df, msg+"(0.0,0.0)");
 }
 
-BOOST_AUTO_TEST_SUITE_END()
+} // namespace sinSuite
+TEST_SUITE_END();

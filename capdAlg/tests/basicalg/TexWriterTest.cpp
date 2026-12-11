@@ -14,14 +14,18 @@
 
 
 
-#define BOOST_TEST_MODULE TexWriterTest
-#define BOOST_TEST_DYN_LINK
+#define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
 
-#include <boost/test/unit_test.hpp>
-//#include <boost/test/test_case_template.hpp>
-#include <boost/test/tools/floating_point_comparison.hpp>
+#include "doctest.h"
 
+#include <cmath>
 #include <sstream>
+
+/// the check of BOOST_CHECK_CLOSE(a, b, percent): |a-b| is at most percent % of |a| and of |b|
+inline bool capdCheckClose(double a, double b, double percent){
+  const double d = std::abs(a - b), t = percent / 100.0;
+  return d <= t * std::abs(a) && d <= t * std::abs(b);
+}
 
 #include <capd/auxil/Logger.h>
 #include <capd/basicalg/TexWriter.h>
@@ -29,142 +33,143 @@
 using namespace capd;
 using namespace capd::basicalg;
 
-BOOST_AUTO_TEST_SUITE(TexWriterDouble)
+TEST_SUITE_BEGIN("TexWriterDouble");
+namespace TexWriterDouble {
 
-BOOST_AUTO_TEST_CASE(numberOfDigits)
+TEST_CASE("numberOfDigits")
 {
 
   std::ostringstream sout;
   capd::TexWriter out(sout);
 
-  BOOST_CHECK_EQUAL(3,out.numberOfDigits(112.1432453254));
-  BOOST_CHECK_EQUAL(31,out.numberOfDigits(1.1432453254e30));
-  BOOST_CHECK_EQUAL(256,out.numberOfDigits(1.1432453254e255));
-  BOOST_CHECK_EQUAL(1,out.numberOfDigits(0.123));
-  BOOST_CHECK_EQUAL(1,out.numberOfDigits(0.000123));
-  BOOST_CHECK_EQUAL(1,out.numberOfDigits(1.23e-42));
-  BOOST_CHECK_EQUAL(3,out.numberOfDigits(-112.1432453254));
-  BOOST_CHECK_EQUAL(31,out.numberOfDigits(-1.1432453254e30));
-  BOOST_CHECK_EQUAL(256,out.numberOfDigits(-1.1432453254e255));
-  BOOST_CHECK_EQUAL(1,out.numberOfDigits(-0.123));
-  BOOST_CHECK_EQUAL(1,out.numberOfDigits(-0.000123));
-  BOOST_CHECK_EQUAL(1,out.numberOfDigits(-1.23e-42));
-  BOOST_CHECK_EQUAL(1,out.numberOfDigits(0.0));
+  CHECK_EQ(3, out.numberOfDigits(112.1432453254));
+  CHECK_EQ(31, out.numberOfDigits(1.1432453254e30));
+  CHECK_EQ(256, out.numberOfDigits(1.1432453254e255));
+  CHECK_EQ(1, out.numberOfDigits(0.123));
+  CHECK_EQ(1, out.numberOfDigits(0.000123));
+  CHECK_EQ(1, out.numberOfDigits(1.23e-42));
+  CHECK_EQ(3, out.numberOfDigits(-112.1432453254));
+  CHECK_EQ(31, out.numberOfDigits(-1.1432453254e30));
+  CHECK_EQ(256, out.numberOfDigits(-1.1432453254e255));
+  CHECK_EQ(1, out.numberOfDigits(-0.123));
+  CHECK_EQ(1, out.numberOfDigits(-0.000123));
+  CHECK_EQ(1, out.numberOfDigits(-1.23e-42));
+  CHECK_EQ(1, out.numberOfDigits(0.0));
 
 }
 
-BOOST_AUTO_TEST_CASE(totalNumberOfDigits)
+TEST_CASE("totalNumberOfDigits")
 {
   {
   int precision = 10;
   int numDecDig = 0, length = 0, exponent=-1;
   double left = 1.0, right=1.0;
   capd::TexWriter::computeNumberOfDigitsForInterval(left, right, precision, TexWriter::FloatSci, numDecDig, length, exponent );
-  BOOST_CHECK_EQUAL(1, numDecDig);
-  BOOST_CHECK_EQUAL(11, length);
-  BOOST_CHECK_EQUAL(0, exponent);
-  BOOST_CHECK_EQUAL(1.0, left);
-  BOOST_CHECK_EQUAL(1.0, right);
+  CHECK_EQ(1, numDecDig);
+  CHECK_EQ(11, length);
+  CHECK_EQ(0, exponent);
+  CHECK_EQ(1.0, left);
+  CHECK_EQ(1.0, right);
   }
   {
   int precision = 10;
   int numDecDig = 0, length = 0, exponent=-1;
   double left = 1.0, right=0.01;
   capd::TexWriter::computeNumberOfDigitsForInterval(left, right, precision, TexWriter::FloatSci, numDecDig, length, exponent );
-  BOOST_CHECK_EQUAL(1, numDecDig);
-  BOOST_CHECK_EQUAL(11, length);
-  BOOST_CHECK_EQUAL(0, exponent);
-  BOOST_CHECK_EQUAL(1.0, left);
-  BOOST_CHECK_EQUAL(0.01, right);
+  CHECK_EQ(1, numDecDig);
+  CHECK_EQ(11, length);
+  CHECK_EQ(0, exponent);
+  CHECK_EQ(1.0, left);
+  CHECK_EQ(0.01, right);
   }
   {
   int precision = 10;
   int numDecDig = 0, length = 0, exponent=-1;
   double left = 0.01, right=1.0;
   capd::TexWriter::computeNumberOfDigitsForInterval(left, right, precision, TexWriter::FloatSci, numDecDig, length, exponent );
-  BOOST_CHECK_EQUAL(1, numDecDig);
-  BOOST_CHECK_EQUAL(11, length);
-  BOOST_CHECK_EQUAL(0, exponent);
-  BOOST_CHECK_EQUAL(0.01, left);
-  BOOST_CHECK_EQUAL(1.0, right);
+  CHECK_EQ(1, numDecDig);
+  CHECK_EQ(11, length);
+  CHECK_EQ(0, exponent);
+  CHECK_EQ(0.01, left);
+  CHECK_EQ(1.0, right);
   }
   {
   int precision = 10;
   int numDecDig = 0, length = 0, exponent=-1;
   double left = 10., right=10.0;
   capd::TexWriter::computeNumberOfDigitsForInterval(left, right, precision, TexWriter::FloatSci, numDecDig, length, exponent );
-  BOOST_CHECK_EQUAL(1, numDecDig);
-  BOOST_CHECK_EQUAL(11, length);
-  BOOST_CHECK_EQUAL(1, exponent);
-  BOOST_CHECK_CLOSE(1.0, left, 1./precision);
-  BOOST_CHECK_CLOSE(1.0, right, 1./precision);
+  CHECK_EQ(1, numDecDig);
+  CHECK_EQ(11, length);
+  CHECK_EQ(1, exponent);
+  CHECK(capdCheckClose(1.0, left, 1./precision));
+  CHECK(capdCheckClose(1.0, right, 1./precision));
   }
   {
   int precision = 10;
   int numDecDig = 0, length = 0, exponent=-1;
   double left = 10.0, right=1000.0;
   capd::TexWriter::computeNumberOfDigitsForInterval(left, right, precision, TexWriter::FloatSci, numDecDig, length, exponent );
-  BOOST_CHECK_EQUAL(1, numDecDig);
-  BOOST_CHECK_EQUAL(11, length);
-  BOOST_CHECK_EQUAL(3, exponent);
-  BOOST_CHECK_CLOSE( 0.01, left, 1e-13 );
-  BOOST_CHECK_CLOSE(1.0, right,1e-13);
+  CHECK_EQ(1, numDecDig);
+  CHECK_EQ(11, length);
+  CHECK_EQ(3, exponent);
+  CHECK(capdCheckClose(0.01, left, 1e-13));
+  CHECK(capdCheckClose(1.0, right, 1e-13));
   }
   {
   int precision = 10;
   int numDecDig = 0, length = 0, exponent=-1;
   double left = 0.01, right=1.0;
   capd::TexWriter::computeNumberOfDigitsForInterval(left, right, precision, TexWriter::FloatSci, numDecDig, length, exponent );
-  BOOST_CHECK_EQUAL(1, numDecDig);
-  BOOST_CHECK_EQUAL(11, length);
-  BOOST_CHECK_EQUAL(0, exponent);
-  BOOST_CHECK_CLOSE( 0.01, left, 1e-13 );
-//  BOOST_CHECK_EQUAL(0.01, left);
-  BOOST_CHECK_CLOSE(1.0, right, 1e-13);
+  CHECK_EQ(1, numDecDig);
+  CHECK_EQ(11, length);
+  CHECK_EQ(0, exponent);
+  CHECK(capdCheckClose(0.01, left, 1e-13));
+//  CHECK_EQ(0.01, left);
+  CHECK(capdCheckClose(1.0, right, 1e-13));
   }
   {
   int precision = 10;
   int numDecDig = 0, length = 0, exponent=-1;
   double left = -1.0, right=-1.0;
   capd::TexWriter::computeNumberOfDigitsForInterval(left, right, precision, TexWriter::FloatSci, numDecDig, length, exponent );
-  BOOST_CHECK_EQUAL(1, numDecDig);
-  BOOST_CHECK_EQUAL(11, length);
-  BOOST_CHECK_EQUAL(0, exponent);
-  BOOST_CHECK_EQUAL(-1.0, left);
-  BOOST_CHECK_EQUAL(-1.0, right);
+  CHECK_EQ(1, numDecDig);
+  CHECK_EQ(11, length);
+  CHECK_EQ(0, exponent);
+  CHECK_EQ(-1.0, left);
+  CHECK_EQ(-1.0, right);
   }
   {
   int precision = 10;
   int numDecDig = 0, length = 0, exponent=-1;
   double left = -1.0, right=1.0;
   capd::TexWriter::computeNumberOfDigitsForInterval(left, right, precision, TexWriter::FloatSci, numDecDig, length, exponent );
-  BOOST_CHECK_EQUAL(1, numDecDig);
-  BOOST_CHECK_EQUAL(11, length);
-  BOOST_CHECK_EQUAL(0, exponent);
-  BOOST_CHECK_EQUAL(-1.0, left);
-  BOOST_CHECK_EQUAL(1.0, right);
+  CHECK_EQ(1, numDecDig);
+  CHECK_EQ(11, length);
+  CHECK_EQ(0, exponent);
+  CHECK_EQ(-1.0, left);
+  CHECK_EQ(1.0, right);
   }
   {
   int precision = 10;
   int numDecDig = 0, length = 0, exponent=-1;
   double left = 1.0e123, right=1.0e122;
   capd::TexWriter::computeNumberOfDigitsForInterval(left, right, precision, TexWriter::FloatSci, numDecDig, length, exponent );
-  BOOST_CHECK_EQUAL(1, numDecDig);
-  BOOST_CHECK_EQUAL(11, length);
-  BOOST_CHECK_EQUAL(123, exponent);
-  BOOST_CHECK_CLOSE( 1.0, left, 1e-13);
-  BOOST_CHECK_CLOSE( 0.1, right, 1e-13 );
+  CHECK_EQ(1, numDecDig);
+  CHECK_EQ(11, length);
+  CHECK_EQ(123, exponent);
+  CHECK(capdCheckClose(1.0, left, 1e-13));
+  CHECK(capdCheckClose(0.1, right, 1e-13));
   }
   {
   int precision = 10;
   int numDecDig = 0, length = 0, exponent=-1;
   double left = 1.0e-124, right=1.0e-123;
   capd::TexWriter::computeNumberOfDigitsForInterval(left, right, precision, TexWriter::FloatSci, numDecDig, length, exponent );
-  BOOST_CHECK_EQUAL(1, numDecDig);
-  BOOST_CHECK_EQUAL(11, length);
-  BOOST_CHECK_EQUAL(-123, exponent);
-  BOOST_CHECK_CLOSE( 0.1, left, 1e-12);
-  BOOST_CHECK_CLOSE( 1., right, 1e-12 );
+  CHECK_EQ(1, numDecDig);
+  CHECK_EQ(11, length);
+  CHECK_EQ(-123, exponent);
+  CHECK(capdCheckClose(0.1, left, 1e-12));
+  CHECK(capdCheckClose(1., right, 1e-12));
   }
 }
 
@@ -173,30 +178,31 @@ BOOST_AUTO_TEST_CASE(totalNumberOfDigits)
 //
 //    Vector<int, 0> v1 = {1, 2, 3};
 //
-//    BOOST_CHECK_EQUAL(3, v1.dimension());
-//    BOOST_CHECK_EQUAL(1, v1[0]);
-//    BOOST_CHECK_EQUAL(2, v1[1]);
-//    BOOST_CHECK_EQUAL(3, v1[2]);
+//    CHECK_EQ(3, v1.dimension());
+//    CHECK_EQ(1, v1[0]);
+//    CHECK_EQ(2, v1[1]);
+//    CHECK_EQ(3, v1[2]);
 //  }
 //
 //  {
 //    Vector<int, 0> v1({1, 2, 3});
 //
-//    BOOST_CHECK_EQUAL(3, v1.dimension());
-//    BOOST_CHECK_EQUAL(1, v1[0]);
-//    BOOST_CHECK_EQUAL(2, v1[1]);
-//    BOOST_CHECK_EQUAL(3, v1[2]);
+//    CHECK_EQ(3, v1.dimension());
+//    CHECK_EQ(1, v1[0]);
+//    CHECK_EQ(2, v1[1]);
+//    CHECK_EQ(3, v1[2]);
 //  }
 //
 //  {
 //    typedef Vector<int, 2> V2;
-//    BOOST_CHECK_THROW(V2 v1({1, 2, 3}) , std::range_error);
+//    CHECK_THROWS_AS(V2 v1({1, 2, 3}), std::range_error);
 //  }
 
 
 
 
-BOOST_AUTO_TEST_SUITE_END()
+} // namespace TexWriterDouble
+TEST_SUITE_END();
 
 //INIT_CAPD_CXX_LOGGER;
 

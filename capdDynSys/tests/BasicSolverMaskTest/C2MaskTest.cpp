@@ -1,5 +1,4 @@
-#define BOOST_TEST_MODULE C2MaskTest
-#define BOOST_TEST_DYN_LINK
+#define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
 #include "compare.h"
 
 template<class TM>
@@ -64,9 +63,10 @@ void doTest(std::string vf){
 }
 
 
-BOOST_AUTO_TEST_SUITE(C2TestSuite)
+TEST_SUITE_BEGIN("C2TestSuite");
+namespace C2TestSuite {
 
-BOOST_AUTO_TEST_CASE(xC2Test)
+TEST_CASE("xC2Test")
 {
   // 1. very basic test for nodes: NODE_MUL, UNARY_MINUS, NODE_ADD
   doTest("var:x,y,z;fun:-y*(x*x+y*y),x*(x*x+y*y),(x*x+y*y)*z;");
@@ -199,4 +199,5 @@ BOOST_AUTO_TEST_CASE(xC2Test)
 */
 }
 
-BOOST_AUTO_TEST_SUITE_END()
+} // namespace C2TestSuite
+TEST_SUITE_END();

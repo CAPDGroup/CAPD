@@ -1,4 +1,4 @@
-build_boost_test_executable(MapMaskTest
+build_doctest_executable(MapMaskTest
     AddMaskTest.cpp
     MapMaskTest.cpp
     SetMaskTest.cpp

@@ -1,5 +1,4 @@
-#define BOOST_TEST_MODULE C1CurveMaskTest
-#define BOOST_TEST_DYN_LINK
+#define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
 #include "compare.h"
 #include <iostream>
 template<class TM>
@@ -40,9 +39,10 @@ void doTest(std::string vf){
 }
 
 
-BOOST_AUTO_TEST_SUITE(C1TestSuite)
+TEST_SUITE_BEGIN("C1TestSuite");
+namespace C1TestSuite {
 
-BOOST_AUTO_TEST_CASE(xC1Test)
+TEST_CASE("xC1Test")
 {
     // 1. very basic test for nodes: NODE_MUL, UNARY_MINUS, NODE_ADD
     doTest("var:x,y,z;fun:-y*(x*x+y*y),x*(x*x+y*y),(x*x+y*y)*z;");
@@ -191,4 +191,5 @@ BOOST_AUTO_TEST_CASE(xC1Test)
     doTest("time:t;var:x,y,z;fun:-y*(x*x+y*y),(t+1)^4-(t^4+4*t*t*t+6*t*t+4*t+1)+x*(x*x+y*y),(x*x+y*y)*z;");
 }
 
-BOOST_AUTO_TEST_SUITE_END()
+} // namespace C1TestSuite
+TEST_SUITE_END();

@@ -17,11 +17,10 @@
   Main file for test vectalgTestMain
 */
 
-#define BOOST_TEST_MODULE vectalgTestMain
-#define BOOST_TEST_DYN_LINK
+#define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
 
 
-#include <boost/test/unit_test.hpp>
+#include "doctest.h"
 #include <capd/auxil/Logger.h>
 
 

@@ -15,9 +15,9 @@
 // distributed under the terms of the GNU General Public License.
 // Consult  http://capd.ii.uj.edu.pl/ for details.
 
-//#define BOOST_TEST_MODULE sqrTest
 #include "compare.h"
-BOOST_AUTO_TEST_SUITE(sqrSuite)
+TEST_SUITE_BEGIN("sqrSuite");
+namespace sqrSuite {
 
 std::vector<double> computeSqrDer(MapType::VectorType & u){
   double x = u[0].leftBound();
@@ -31,7 +31,7 @@ std::vector<double> computeSqrDer(MapType::VectorType & u){
   return std::vector<double> (r,r+sizeof(r)/sizeof(double));
 }
 
-BOOST_AUTO_TEST_CASE(xsqr)
+TEST_CASE("xsqr")
 {
   std::string txt = "var:x,y;fun:sqr(sin(x)*cos(y));",
               msg = "Function \"" + txt + "\"  x = " ;
@@ -76,7 +76,7 @@ void _f(Node /*t*/, Node in[], int /*dimIn*/, Node out[], int /*dimOut*/, Node /
   out[0] = sqr(sin(in[0])*cos(in[1]));
 }
 
-BOOST_AUTO_TEST_CASE(xsqrnode)
+TEST_CASE("xsqrnode")
 {
   std::string msg = "Function \"sqr(sin(x)*cos(y))\"  (x,y) = " ;
   MapType f(_f,2,1,0,5);
@@ -108,4 +108,5 @@ BOOST_AUTO_TEST_CASE(xsqrnode)
   f(x,df);
   compareResults(expected, df, msg+"(0.0,1.0)");
 }
-BOOST_AUTO_TEST_SUITE_END()
+} // namespace sqrSuite
+TEST_SUITE_END();

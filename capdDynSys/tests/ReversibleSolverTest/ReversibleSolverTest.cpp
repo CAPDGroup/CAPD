@@ -24,9 +24,10 @@ using namespace capd;
  * We check rigorous C^0-C^n solvers for preserving this property.
  */
 
-BOOST_AUTO_TEST_SUITE(SolverSuite)
+TEST_SUITE_BEGIN("SolverSuite");
+namespace SolverSuite {
 
-BOOST_AUTO_TEST_CASE(C0Test)
+TEST_CASE("C0Test")
 {
   IMap f="par:c;var:x,y,z;fun:y,z,1-y-0.5*x*x;";
   IOdeSolver solver(f,10);
@@ -40,7 +41,7 @@ BOOST_AUTO_TEST_CASE(C0Test)
   doC0test<C0HOTripletonSet>(tm,x);
 }
 
-BOOST_AUTO_TEST_CASE(C1Test)
+TEST_CASE("C1Test")
 {
   IMap f="par:c;var:x,y,z;fun:y,z,1-y-0.5*x*x;";
   IOdeSolver solver(f,10);
@@ -53,7 +54,7 @@ BOOST_AUTO_TEST_CASE(C1Test)
   doC1test<C1HOPped2Set>(tm,x);
 }
 
-BOOST_AUTO_TEST_CASE(C2Test)
+TEST_CASE("C2Test")
 {
   IMap f("par:c;var:x,y,z;fun:y,z,1-y-0.5*x*x;",2);
   IC2OdeSolver solver(f,10);
@@ -70,7 +71,7 @@ BOOST_AUTO_TEST_CASE(C2Test)
   doC2test<C2Rect2Set>(tm,x);
 }
 
-BOOST_AUTO_TEST_CASE(CnTest)
+TEST_CASE("CnTest")
 {
   IMap f("par:c;var:x,y,z;fun:y,z,1-y-0.5*x*x;",3);
   ICnOdeSolver solver(f,10);
@@ -90,4 +91,5 @@ BOOST_AUTO_TEST_CASE(CnTest)
   doCntest<CnMultiMatrixRect2Set>(tm,x);
 }
 
-BOOST_AUTO_TEST_SUITE_END()
+} // namespace SolverSuite
+TEST_SUITE_END();

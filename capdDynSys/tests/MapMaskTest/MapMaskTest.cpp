@@ -1,7 +1,6 @@
-#define BOOST_TEST_MODULE MapMaskTest
-#define BOOST_TEST_DYN_LINK
+#define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
 
-#include <boost/test/unit_test.hpp>
+#include "doctest.h"
 #include "capd/capdlib.h"
 using namespace capd;
 typedef capd::vectalg::Matrix<bool,0,0> BMatrix;
@@ -21,9 +20,9 @@ void check(const BJet& mask, const DJet& expected, const DJet& out){
   DJet::const_iterator o = out.begin();
   for(DJet::const_iterator e=expected.begin();e!=expected.end();++m,++e,++o){
     if(*m){
-      BOOST_CHECK_EQUAL(*o,*e);
+      CHECK_EQ(*o, *e);
     } else {
-      BOOST_CHECK_EQUAL(*o,0.);
+      CHECK_EQ(*o, 0.);
     }
   }
 }

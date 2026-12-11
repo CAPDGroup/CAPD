@@ -1,5 +1,4 @@
 
-#define BOOST_TEST_MODULE ReversibleODETest
-#define BOOST_TEST_DYN_LINK
+#define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
 
-#include <boost/test/unit_test.hpp>
+#include "doctest.h"

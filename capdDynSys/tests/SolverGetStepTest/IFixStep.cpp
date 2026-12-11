@@ -19,7 +19,8 @@
 #include "capd/dynsys/FadOdeSolver.hpp"
 #include "capd/dynsys/FadMap.h"
 
-BOOST_AUTO_TEST_SUITE(IFixStepSuite)
+TEST_SUITE_BEGIN("IFixStepSuite");
+namespace IFixStepSuite {
 
 template<class S>
 S getInstance(IVector x){
@@ -50,22 +51,22 @@ void dotest(TM& tm){
   checkFixedTime(tm,s,fixedTimeStep);
 
   tm(s.getCurrentTime(),s);
-  BOOST_REQUIRE(tm.getSolver().getStep()==0.0);
+  REQUIRE(tm.getSolver().getStep()==0.0);
 
   s.setCurrentTime(0.0);
   checkFixedTime(tm,s,fixedTimeStep);
 
-  BOOST_REQUIRE(tm.getSolver().getStep()!=0.0);
+  REQUIRE(tm.getSolver().getStep()!=0.0);
   tm.getSolver().setStep(1.0);
-  BOOST_REQUIRE(tm.getSolver().getStep()!=1.0);
+  REQUIRE(tm.getSolver().getStep()!=1.0);
 }
 
-BOOST_AUTO_TEST_CASE(C0C1_IFixStepTest)
+TEST_CASE("C0C1_IFixStepTest")
 {
   IMap f("var:x,y,z;fun:-y,x,z-x;");
   IOdeSolver solver(f,10);
   ITimeMap tm(solver);
-  BOOST_REQUIRE(tm.getSolver().getStep()==0.0);
+  REQUIRE(tm.getSolver().getStep()==0.0);
 
   dotest<C0Rect2Set>(tm);
   dotest<C0Pped2Set>(tm);
@@ -79,12 +80,12 @@ BOOST_AUTO_TEST_CASE(C0C1_IFixStepTest)
   dotest<C1HOPped2Set>(tm);
 }
 
-BOOST_AUTO_TEST_CASE(C2_IFixStepTest)
+TEST_CASE("C2_IFixStepTest")
 {
   IMap f("var:x,y,z;fun:-y,x,z-x;");
   IC2OdeSolver solver(f,10);
   IC2TimeMap tm(solver);
-  BOOST_REQUIRE(tm.getSolver().getStep()==0.0);
+  REQUIRE(tm.getSolver().getStep()==0.0);
 
   dotest<C0Rect2Set>(tm);
   dotest<C0Pped2Set>(tm);
@@ -96,12 +97,12 @@ BOOST_AUTO_TEST_CASE(C2_IFixStepTest)
   dotest<C2Rect2Set>(tm);
 }
 
-BOOST_AUTO_TEST_CASE(Cn_IFixStepTest)
+TEST_CASE("Cn_IFixStepTest")
 {
   IMap f("var:x,y,z;fun:-y,x,z-x;",3);
   ICnOdeSolver solver(f,10);
   ICnTimeMap tm(solver);
-  BOOST_REQUIRE(tm.getSolver().getStep()==0.0);
+  REQUIRE(tm.getSolver().getStep()==0.0);
 
   dotest<C0Rect2Set>(tm);
   dotest<C0Pped2Set>(tm);
@@ -116,14 +117,14 @@ BOOST_AUTO_TEST_CASE(Cn_IFixStepTest)
   dotest<CnMultiMatrixRect2Set>(tm);
 }
 
-BOOST_AUTO_TEST_CASE(Fad_IFixStepTest)
+TEST_CASE("Fad_IFixStepTest")
 {
   typedef capd::dynsys::LorenzFadMap<interval,0> TestMap;
   typedef capd::dynsys::FadOdeSolver<TestMap> IFadSolver;
   TestMap f(10.,28,8./3.);
   IFadSolver solver(f,10);
   capd::poincare::TimeMap<IFadSolver> tm(solver);
-  BOOST_REQUIRE(tm.getSolver().getStep()==0.0);
+  REQUIRE(tm.getSolver().getStep()==0.0);
 
   dotest<C0Rect2Set>(tm);
   dotest<C0Pped2Set>(tm);
@@ -133,4 +134,5 @@ BOOST_AUTO_TEST_CASE(Fad_IFixStepTest)
   dotest<C1Pped2Set>(tm);
 }
 
-BOOST_AUTO_TEST_SUITE_END()
+} // namespace IFixStepSuite
+TEST_SUITE_END();

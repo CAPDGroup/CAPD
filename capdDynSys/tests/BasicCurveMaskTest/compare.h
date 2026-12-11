@@ -1,7 +1,7 @@
 #ifndef CAPD_DYNSYS_BASIC_SOLVER_MASK_TEST_COMPARE_H
 #define CAPD_DYNSYS_BASIC_SOLVER_MASK_TEST_COMPARE_H
 
-#include <boost/test/unit_test.hpp>
+#include "doctest.h"
 #include "capd/capdlib.h"
 #include "capd/vectalg/Matrix.hpp"
 #include "capd/diffAlgebra/Jet.hpp"
@@ -16,7 +16,7 @@ template<class M, class O>
 void check(M m, O b, O e){
   for(;b!=e;++m,++b){
     if(not *m)
-      BOOST_CHECK_EQUAL(*b,0.);
+      CHECK_EQ(*b, 0.);
   }
 }
 

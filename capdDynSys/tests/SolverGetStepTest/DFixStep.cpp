@@ -19,7 +19,8 @@
 #include "capd/dynsys/BasicFadOdeSolver.hpp"
 #include "capd/dynsys/FadMap.h"
 
-BOOST_AUTO_TEST_SUITE(DFixStepSuite)
+TEST_SUITE_BEGIN("DFixStepSuite");
+namespace DFixStepSuite {
 
 template<class TM>
 void dotest(TM& tm){
@@ -30,16 +31,16 @@ void dotest(TM& tm){
   const double fixedTimeStep = 0.3;
   tm.getSolver().setStep(fixedTimeStep);
 
-  BOOST_REQUIRE(tm.getSolver().getStep()==0.0);
+  REQUIRE(tm.getSolver().getStep()==0.0);
   checkFixedTime(tm,x,fixedTimeStep);
   checkFixedTime(tm,x,fixedTimeStep);
 
-  BOOST_REQUIRE(tm.getSolver().getStep()!=0.0);
+  REQUIRE(tm.getSolver().getStep()!=0.0);
   tm.getSolver().setStep(1.0);
-  BOOST_REQUIRE(tm.getSolver().getStep()!=1.0);
+  REQUIRE(tm.getSolver().getStep()!=1.0);
 }
 
-BOOST_AUTO_TEST_CASE(C0C1_DFixStepTest)
+TEST_CASE("C0C1_DFixStepTest")
 {
   DMap f("var:x,y,z;fun:-y,x,z-x;");
   DOdeSolver solver(f,10);
@@ -48,7 +49,7 @@ BOOST_AUTO_TEST_CASE(C0C1_DFixStepTest)
 }
 
 
-BOOST_AUTO_TEST_CASE(C2_DFixStepTest)
+TEST_CASE("C2_DFixStepTest")
 {
   DMap f("var:x,y,z;fun:-y,x,z-x;");
   DC2OdeSolver solver(f,10);
@@ -56,7 +57,7 @@ BOOST_AUTO_TEST_CASE(C2_DFixStepTest)
   dotest(tm);
 }
 
-BOOST_AUTO_TEST_CASE(Cn_DFixStepTest)
+TEST_CASE("Cn_DFixStepTest")
 {
   DMap f("var:x,y,z;fun:-y,x,z-x;");
   DCnOdeSolver solver(f,10);
@@ -64,7 +65,7 @@ BOOST_AUTO_TEST_CASE(Cn_DFixStepTest)
   dotest(tm);
 }
 
-BOOST_AUTO_TEST_CASE(Fad_DFixStepTest)
+TEST_CASE("Fad_DFixStepTest")
 {
   typedef capd::dynsys::LorenzFadMap<double,0> TestMap;
   typedef capd::dynsys::BasicFadOdeSolver<TestMap> DFadSolver;
@@ -74,4 +75,5 @@ BOOST_AUTO_TEST_CASE(Fad_DFixStepTest)
   dotest(tm);
 }
 
-BOOST_AUTO_TEST_SUITE_END()
+} // namespace DFixStepSuite
+TEST_SUITE_END();

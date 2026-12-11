@@ -1,7 +1,7 @@
 #ifndef CAPD_DYNSYS_BASIC_SOLVER_MASK_TEST_DATA_H
 #define CAPD_DYNSYS_BASIC_SOLVER_MASK_TEST_DATA_H
 
-#include <boost/test/unit_test.hpp>
+#include "doctest.h"
 #include "capd/capdlib.h"
 #include "capd/vectalg/Matrix.hpp"
 #include "capd/diffAlgebra/Jet.hpp"
@@ -73,16 +73,16 @@ constexpr double c6[] =  {0.0019094844343481466, 0.0025171660982330666, 0,
 template<class E, class O>
 void check(O b, O e, E r){
   for(;b!=e;++b,++r)
-    BOOST_CHECK_SMALL(*b-*r,tol);
+    CHECK(std::abs(*b-*r) <= tol);
 }
 
 template<class M, class E, class O>
 void check(M m, O b, O e, E r){
   for(;b!=e;++m,++b,++r){
     if(*m){
-      BOOST_CHECK_SMALL(*b-*r,tol);
+      CHECK(std::abs(*b-*r) <= tol);
     } else {
-      BOOST_CHECK_EQUAL(*b,0.);
+      CHECK_EQ(*b, 0.);
     }
   }
 }

@@ -2,9 +2,8 @@
 #define CAPD_TEST_COMPARE_H
 
 #include "capd/map/lib.h"
-#define BOOST_TEST_DYN_LINK
 
-#include <boost/test/unit_test.hpp>
+#include "doctest.h"
 #include "capd/rounding/DoubleRounding.h"
 
 typedef capd::IMap MapType;
@@ -23,11 +22,11 @@ inline void compareResults(const DVectorT & expected, const IVectorT & result, c
     // is a plain double evaluation of a formula (error of a few ulps). Allow a small relative slack.
     const double slack = 1e-14 * (1.0 + std::abs(static_cast<double>(*ex)));
     ScalarType enlarged(it->leftBound() - slack, it->rightBound() + slack);
-    BOOST_CHECK_MESSAGE(subset(*ex, enlarged), msg << "  derivative : " << i << ", " << *ex << ", " << *it);
+    CHECK_MESSAGE(subset(*ex, enlarged), msg << "  derivative : " << i << ", " << *ex << ", " << *it);
 #else
-    BOOST_CHECK_MESSAGE(subset(*ex,*it), msg << "  derivative : " << i << ", " << *ex << ", " << *it);
+    CHECK_MESSAGE(subset(*ex,*it), msg << "  derivative : " << i << ", " << *ex << ", " << *it);
 #endif
-    BOOST_CHECK_SMALL(it->rightBound()-it->leftBound(), tolerance);
+    CHECK(std::abs(it->rightBound()-it->leftBound()) <= tolerance);
   }
 }
 

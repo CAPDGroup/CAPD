@@ -33,7 +33,7 @@ public:
 #include "AffineSetCommonTest.hpp"
 #include "DoubletonSetSpecific.hpp"
 
-BOOST_AUTO_TEST_CASE(test_reorganize) {
+TEST_CASE("test_reorganize") {
   typedef SetType::ScalarType Interval;
   SetType::VectorType x(2), r0(2), r(2);
   x[0] = Interval(-1,3.); x[1] = Interval(2,8);
@@ -50,21 +50,21 @@ BOOST_AUTO_TEST_CASE(test_reorganize) {
   C(1,1)= 0; C(1,2)= 2;
   C(2,1)= 1; C(2,2)= 0;
 
-  BOOST_CHECK_EQUAL(r0, set.get_r0());
-  BOOST_CHECK_EQUAL(r,set.get_r());
-  BOOST_CHECK_EQUAL(C,set.get_C());
+  CHECK_EQ(r0, set.get_r0());
+  CHECK_EQ(r, set.get_r());
+  CHECK_EQ(C, set.get_C());
   set.reorganize(set);
   r0[0] = Interval(-94,104); r0[1] = Interval(-7,7);
   r[0] = Interval(0); r[1] = Interval(0);
   C(1,1)= 0; C(1,2)= 1;
   C(2,1)= 1; C(2,2)= 0;
-  BOOST_CHECK_EQUAL(r0, set.get_r0());
-  BOOST_CHECK_EQUAL(r,set.get_r());
-  BOOST_CHECK_EQUAL(C,set.get_C());
+  CHECK_EQ(r0, set.get_r0());
+  CHECK_EQ(r, set.get_r());
+  CHECK_EQ(C, set.get_C());
 
 }
 
-BOOST_AUTO_TEST_CASE(test_reorganize2) {
+TEST_CASE("test_reorganize2") {
   typedef SetType::ScalarType Interval;
   SetType::VectorType x(2), r0(2), r(2);
   x[0] = Interval(-1,3.); x[1] = Interval(2,8); // (1,5) +[-2,2]x[-3,3]
@@ -82,25 +82,25 @@ BOOST_AUTO_TEST_CASE(test_reorganize2) {
   C(1,1)= 0; C(1,2)= 2;
   C(2,1)= 1; C(2,2)= 0;
 
-  BOOST_CHECK_EQUAL(r0, set.get_r0());
-  BOOST_CHECK_EQUAL(r,set.get_r());
-  BOOST_CHECK_EQUAL(C,set.get_C());
+  CHECK_EQ(r0, set.get_r0());
+  CHECK_EQ(r, set.get_r());
+  CHECK_EQ(C, set.get_C());
 
   set.reorganize(set);
   r0[0] = Interval(-54,104); r0[1] = Interval(-11,14);
   r[0] = Interval(0); r[1] = Interval(0);
   C(1,1)= 0; C(1,2)= 1;
   C(2,1)= 1; C(2,2)= 0;
-  BOOST_CHECK_EQUAL(r0, set.get_r0());
-  BOOST_CHECK_EQUAL(r,set.get_r());
-  BOOST_CHECK_EQUAL(C,set.get_C());
+  CHECK_EQ(r0, set.get_r0());
+  CHECK_EQ(r, set.get_r());
+  CHECK_EQ(C, set.get_C());
 
 }
 
-BOOST_AUTO_TEST_CASE(test_findBiggestCoord){
+TEST_CASE("test_findBiggestCoord"){
   SetType::VectorType v(4);
   v[0] = 1; v[1] = 2; v[2] = 3; v[3] = 4;
-  BOOST_CHECK_EQUAL(3,SetType::findBiggestCoord(v));
+  CHECK_EQ(3, SetType::findBiggestCoord(v));
   v[0] = 5;
-  BOOST_CHECK_EQUAL(0,SetType::findBiggestCoord(v));
+  CHECK_EQ(0, SetType::findBiggestCoord(v));
 }

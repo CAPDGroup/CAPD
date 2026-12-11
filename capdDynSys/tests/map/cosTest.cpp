@@ -15,9 +15,9 @@
 // distributed under the terms of the GNU General Public License.
 // Consult  http://capd.ii.uj.edu.pl/ for details.
 
-//#define BOOST_TEST_MODULE cosTest
 #include "compare.h"
-BOOST_AUTO_TEST_SUITE(cosSuite)
+TEST_SUITE_BEGIN("cosSuite");
+namespace cosSuite {
 
 std::vector<double> computeCosDer(MapType::VectorType & u){
   double x = u[0].leftBound();
@@ -32,7 +32,7 @@ std::vector<double> computeCosDer(MapType::VectorType & u){
   return std::vector<double> (r,r+sizeof(r)/sizeof(double));
 }
 
-BOOST_AUTO_TEST_CASE(xcos)
+TEST_CASE("xcos")
 {
   std::string txt = "var:x,y;fun:cos(x*y+x);",
               msg = "Function \"" + txt + "\"  x = " ;
@@ -68,7 +68,7 @@ void _f(Node /*t*/, Node in[], int /*dimIn*/, Node out[], int /*dimOut*/, Node /
   out[0] = cos(-in[0]*in[1]-in[0]);
 }
 
-BOOST_AUTO_TEST_CASE(xcosnode)
+TEST_CASE("xcosnode")
 {
   std::string msg = "Function \"cos(-x*y-x)\"  x = " ;
   MapType f(_f,2,1,0,5);
@@ -90,4 +90,5 @@ BOOST_AUTO_TEST_CASE(xcosnode)
   compareResults(expected, df, msg+"(0.0,0.0)");
 }
 
-BOOST_AUTO_TEST_SUITE_END()
+} // namespace cosSuite
+TEST_SUITE_END();

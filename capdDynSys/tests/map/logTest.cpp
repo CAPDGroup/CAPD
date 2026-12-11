@@ -15,9 +15,9 @@
 // distributed under the terms of the GNU General Public License.
 // Consult  http://capd.ii.uj.edu.pl/ for details.
 
-//#define BOOST_TEST_MODULE logTest
 #include "compare.h"
-BOOST_AUTO_TEST_SUITE(logSuite)
+TEST_SUITE_BEGIN("logSuite");
+namespace logSuite {
 
 std::vector<double> computeLogDer(MapType::VectorType & u){
   double x = u[0].leftBound();
@@ -32,7 +32,7 @@ std::vector<double> computeLogDer(MapType::VectorType & u){
   return std::vector<double> (r,r+sizeof(r)/sizeof(double));
 }
 
-BOOST_AUTO_TEST_CASE(xlog)
+TEST_CASE("xlog")
 {
   std::string txt = "var:x,y;fun:log(1+x*(x+y^2));",
               msg = "Function \"" + txt + "\"  x = " ;
@@ -65,7 +65,7 @@ void _f(Node /*t*/, Node in[], int /*dimIn*/, Node out[], int /*dimOut*/, Node /
       );
 }
 
-BOOST_AUTO_TEST_CASE(xlognode)
+TEST_CASE("xlognode")
 {
   std::string msg = "Function \"log(1+x*(x-y^2))\"  x = " ;
   MapType f(_f,2,1,0,5);
@@ -87,4 +87,5 @@ BOOST_AUTO_TEST_CASE(xlognode)
   f(x,df);
   compareResults(expected, df, msg+"(0.0,0.0)");
 }
-BOOST_AUTO_TEST_SUITE_END()
+} // namespace logSuite
+TEST_SUITE_END();

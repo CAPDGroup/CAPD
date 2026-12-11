@@ -1,4 +1,4 @@
-build_boost_test_executable(SolverGetStepTest
+build_doctest_executable(SolverGetStepTest
     DFixStep.cpp
     DVarStep.cpp
     IFixStep.cpp

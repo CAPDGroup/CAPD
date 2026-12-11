@@ -5,11 +5,10 @@
  *      Author: kapela
  */
 
-#define BOOST_TEST_MODULE DiffInclTest
-#define BOOST_TEST_DYN_LINK
+#define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
 
 #include <iostream>
-#include <boost/test/unit_test.hpp>
+#include "doctest.h"
 #include "capd/capdlib.h"
 #include "capd/diffIncl/DiffInclusionLN.hpp"
 #include "capd/diffIncl/DiffInclusionCW.hpp"
@@ -28,7 +27,8 @@ typedef capd::diffIncl::DiffInclusionCW<IMultiMap> DiffInclusionCW;
 typedef capd::diffIncl::DiffInclusionLN<IMultiMap> DiffInclusionLN;
 typedef capd::poincare::PoincareMap<DiffInclusionCW> DiffPoincare;
 
-BOOST_AUTO_TEST_SUITE(TestSuite)
+TEST_SUITE_BEGIN("TestSuite");
+namespace TestSuite {
 
 /**
  *  In this test we integrate differential inclusion based on harmonic oscillator
@@ -44,7 +44,7 @@ BOOST_AUTO_TEST_SUITE(TestSuite)
  *   
  */
 
-BOOST_AUTO_TEST_CASE(xdiffInclTest)
+TEST_CASE("xdiffInclTest")
 {
 
   // f is an unperturbed vector field
@@ -93,10 +93,11 @@ BOOST_AUTO_TEST_CASE(xdiffInclTest)
     IVector resultLN = IVector(setLN),
             resultCW = IVector(setCW);
     IVector selResult = IVector(selSet);
-    BOOST_CHECK_EQUAL(subset(selResult, resultLN),true);
-    BOOST_CHECK_EQUAL(subset(selResult, resultCW),true);     
-    BOOST_CHECK_NO_THROW(intersection(intersection(selResult, resultLN), resultCW));  
+    CHECK_EQ(subset(selResult, resultLN), true);
+    CHECK_EQ(subset(selResult, resultCW), true);     
+    CHECK_NOTHROW(intersection(intersection(selResult, resultLN), resultCW));  
   }
 }
 
-BOOST_AUTO_TEST_SUITE_END()
+} // namespace TestSuite
+TEST_SUITE_END();

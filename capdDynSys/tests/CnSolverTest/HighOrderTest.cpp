@@ -1,8 +1,9 @@
-#include <boost/test/unit_test.hpp>
+#include "doctest.h"
 #include "capd/capdlib.h"
 #include "capd/dynset/C1GraphicalSet.h"
 using namespace capd;
-BOOST_AUTO_TEST_SUITE(HighOrderTest)
+TEST_SUITE_BEGIN("HighOrderTest");
+namespace HighOrderTest {
       
 template <typename T>
 class TimeCount{
@@ -60,7 +61,7 @@ bool testCnPoincareMap(int order, IVector initial_conditions){
   return true;
 }    
 
-BOOST_AUTO_TEST_CASE(Order80Test){
+TEST_CASE("Order80Test"){
   IVector ic("{[3.527185573233460e-1 ,3.527185573461631e-1 ],[0 ,0 ],[5.478828384836637e-1 ,5.478828385134561e-1 ],[8.272523511223313e-1 ,8.272523511444839e-1 ]}");
   interval time = 10;
   int order = 80;
@@ -68,7 +69,7 @@ BOOST_AUTO_TEST_CASE(Order80Test){
   testCnPoincareMap(order, ic);
 }
 
-BOOST_AUTO_TEST_CASE(Order40Test){
+TEST_CASE("Order40Test"){
   
   IVector ic("{[3.527185573233460e-1 ,3.527185573461631e-1 ],[0 ,0 ],[5.478828384836637e-1 ,5.478828385134561e-1 ],[8.272523511223313e-1 ,8.272523511444839e-1 ]}");
   interval time = 20;
@@ -77,4 +78,5 @@ BOOST_AUTO_TEST_CASE(Order40Test){
   testCnPoincareMap(order, ic);
 }
 
-BOOST_AUTO_TEST_SUITE_END()
+} // namespace HighOrderTest
+TEST_SUITE_END();

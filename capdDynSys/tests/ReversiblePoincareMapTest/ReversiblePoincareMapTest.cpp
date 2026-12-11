@@ -15,10 +15,9 @@
 // distributed under the terms of the GNU General Public License.
 // Consult  http://capd.ii.uj.edu.pl/ for details.
 
-#define BOOST_TEST_MODULE ReversiblePoincareMapTest
-#define BOOST_TEST_DYN_LINK
+#define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
 
-#include <boost/test/unit_test.hpp>
+#include "doctest.h"
 #include "capd/capdlib.h"
 #include "capd/dynset/C2DoubletonSet.hpp"
 #include "capd/dynsys/C2OdeSolver.hpp"
@@ -29,7 +28,8 @@ using namespace capd;
  * We check rigorous C^0-C^n solvers for preserving this property.
  */
 
-BOOST_AUTO_TEST_SUITE(ReversiblePoincareMapTestSuite)
+TEST_SUITE_BEGIN("ReversiblePoincareMapTestSuite");
+namespace ReversiblePoincareMapTestSuite {
 
 template<class S, class PM>
 void doC0test(PM& pm, IVector x){
@@ -48,10 +48,10 @@ void doC0test(PM& pm, IVector x){
   z[0] = 0;
 
   // we should obtain identity map
-  BOOST_REQUIRE_MESSAGE(subset(x,z),"x=" << x << ", z=" << z);
+  REQUIRE_MESSAGE(subset(x,z), "x=" << x << ", z=" << z);
 }
 
-BOOST_AUTO_TEST_CASE(C0Test)
+TEST_CASE("C0Test")
 {
   IMap f="par:c;var:x,y,z;fun:y,z,1-y-0.5*x*x;";
   IOdeSolver solver(f,10);
@@ -97,12 +97,12 @@ void doC1test(PM& pm, IVector x){
   z = R*z;
 
   // we should obtain identity map
-  BOOST_REQUIRE_MESSAGE(subset(x,z),"x=" << x << ", z=" << z);
-  BOOST_REQUIRE_MESSAGE(subset(R2,D),"D=" << D);
+  REQUIRE_MESSAGE(subset(x,z), "x=" << x << ", z=" << z);
+  REQUIRE_MESSAGE(subset(R2,D), "D=" << D);
 }
 
 
-BOOST_AUTO_TEST_CASE(C1Test)
+TEST_CASE("C1Test")
 {
   IMap f="par:c;var:x,y,z;fun:y,z,1-y-0.5*x*x;";
   IOdeSolver solver(f,10);
@@ -150,12 +150,12 @@ void doC2test(PM& pm, IVector x){
   H = R*H*R2;
 
   // we should obtain identity map
-  BOOST_REQUIRE_MESSAGE(subset(x,z),"x=" << x << ", z=" << z);
-  BOOST_REQUIRE_MESSAGE(subset(R2,D),"D=" << D);
-  BOOST_REQUIRE(subset(IHessian(3,3),H));
+  REQUIRE_MESSAGE(subset(x,z), "x=" << x << ", z=" << z);
+  REQUIRE_MESSAGE(subset(R2,D), "D=" << D);
+  REQUIRE(subset(IHessian(3,3),H));
 }
 
-BOOST_AUTO_TEST_CASE(C2Test)
+TEST_CASE("C2Test")
 {
   IMap f="par:c;var:x,y,z;fun:y,z,1-y-0.5*x*x;";
   IC2OdeSolver solver(f,10);
@@ -227,10 +227,10 @@ void doCntest(PM& pm, IVector x){
   J.setMatrix(IMatrix::Identity(x.dimension()));
   J(0,0) = 0;
   // we should obtain identity map
-  BOOST_REQUIRE_MESSAGE(subset(J,D),"J=" << J.toString() << ", D=" << D.toString());
+  REQUIRE_MESSAGE(subset(J,D), "J=" << J.toString() << ", D=" << D.toString());
 }
 
-// BOOST_AUTO_TEST_CASE(CnTest)
+// TEST_CASE("CnTest")
 // {
 //   IMap f("par:c;var:x,y,z;fun:y,z,1-y-0.5*x*x;",3);
 //   ICnOdeSolver solver(f,10);
@@ -251,4 +251,5 @@ void doCntest(PM& pm, IVector x){
 //   doCntest<CnMultiMatrixRect2Set>(pm,x);
 // }
 
-BOOST_AUTO_TEST_SUITE_END()
+} // namespace ReversiblePoincareMapTestSuite
+TEST_SUITE_END();

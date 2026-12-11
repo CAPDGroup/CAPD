@@ -15,9 +15,9 @@
 // distributed under the terms of the GNU General Public License.
 // Consult  http://capd.ii.uj.edu.pl/ for details.
 
-//#define BOOST_TEST_MODULE acosTest
 #include "compare.h"
-BOOST_AUTO_TEST_SUITE(acosSuite)
+TEST_SUITE_BEGIN("acosSuite");
+namespace acosSuite {
 
 std::vector<double> computeAcosDer(MapType::VectorType & u){
   double x = u[0].leftBound();
@@ -31,7 +31,7 @@ std::vector<double> computeAcosDer(MapType::VectorType & u){
   return std::vector<double> (r,r+sizeof(r)/sizeof(double));
 }
 
-BOOST_AUTO_TEST_CASE(xacos)
+TEST_CASE("xacos")
 {
   std::string txt = "var:x,y;fun:acos(x*y);",
               msg = "Function \"" + txt + "\"  x = " ;
@@ -67,7 +67,7 @@ void _f(Node /*t*/, Node in[], int /*dimIn*/, Node out[], int /*dimOut*/, Node p
   out[0] = params[0]-acos(-in[0]*in[1]);
 }
 
-BOOST_AUTO_TEST_CASE(xacosnode)
+TEST_CASE("xacosnode")
 {
   std::string msg = "Function \"pi-acos(-x)\"  x = " ;
   MapType f(_f,2,1,1,5);
@@ -90,4 +90,5 @@ BOOST_AUTO_TEST_CASE(xacosnode)
   f(x,df);
   compareResults(expected, df, msg+"(0.0,0.0)");
 }
-BOOST_AUTO_TEST_SUITE_END()
+} // namespace acosSuite
+TEST_SUITE_END();

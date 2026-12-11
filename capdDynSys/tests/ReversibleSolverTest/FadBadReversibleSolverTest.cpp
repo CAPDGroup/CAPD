@@ -81,9 +81,10 @@ typedef capd::poincare::TimeMap<MichelsonSolver> TimeMap;
 // ##################################################################
 
 
-BOOST_AUTO_TEST_SUITE(FadSolverSuite)
+TEST_SUITE_BEGIN("FadSolverSuite");
+namespace FadSolverSuite {
 
-BOOST_AUTO_TEST_CASE(C0Test)
+TEST_CASE("C0Test")
 {
   MichelsonFadMap f;
   MichelsonSolver solver(f,10);
@@ -97,7 +98,7 @@ BOOST_AUTO_TEST_CASE(C0Test)
 //  doC0test<C0HOTripletonSet>(tm,x);
 }
 
-BOOST_AUTO_TEST_CASE(C1Test)
+TEST_CASE("C1Test")
 {
   MichelsonFadMap f;
   MichelsonSolver solver(f,10);
@@ -110,4 +111,5 @@ BOOST_AUTO_TEST_CASE(C1Test)
 //  doC1test<C1HOPped2Set>(tm,x);
 }
 
-BOOST_AUTO_TEST_SUITE_END()
+} // namespace FadSolverSuite
+TEST_SUITE_END();

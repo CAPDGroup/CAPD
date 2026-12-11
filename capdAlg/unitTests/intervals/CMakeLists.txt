@@ -22,6 +22,13 @@ target_link_libraries(IntervalBenchmark capd)
 # quick version (a few seconds); the full version: IntervalBenchmark --full
 add_test(NAME IntervalBenchmarkQuick COMMAND IntervalBenchmark --quick --csv ${CMAKE_CURRENT_BINARY_DIR}/benchmark_${CAPD_INTERVAL_TYPE}.csv)
 
+# Regression tests of the interval adapters: fixed bugs and the common error contract (every error is
+# an IntervalError; no argument may terminate the program, as filib and the fi_lib of C-XSC do on their own).
+# doctest (as all CAPD tests); does not need MPFR.
+# The timeout turns a hang (e.g. an endless loop for a NaN argument) into a failure.
+build_doctest_executable(IntervalRegression intervalRegression.cpp)
+set_tests_properties(IntervalRegression PROPERTIES TIMEOUT 120)
+
 # The old gtest based tests (they are not maintained and need the gtest library)
 option(CAPD_BUILD_LEGACY_INTERVAL_GTESTS "Build the old gtest based tests of intervals" OFF)
 if (CAPD_BUILD_LEGACY_INTERVAL_GTESTS)

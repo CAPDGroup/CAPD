@@ -1,4 +1,4 @@
-build_boost_test_executable(ReversibleSolverTest
+build_doctest_executable(ReversibleSolverTest
     ReversibleSolverTest.cpp
     FadBadReversibleSolverTest.cpp
     ReversibleODETest.cpp)

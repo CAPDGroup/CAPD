@@ -1,1 +1,1 @@
-build_boost_test_executable_monofile(ReversiblePoincareMapTest)
+build_doctest_executable_monofile(ReversiblePoincareMapTest)

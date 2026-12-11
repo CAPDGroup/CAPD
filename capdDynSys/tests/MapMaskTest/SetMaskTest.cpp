@@ -15,8 +15,7 @@
 // distributed under the terms of the GNU General Public License.
 // Consult  http://capd.ii.uj.edu.pl/ for details.
 
-#define BOOST_TEST_DYN_LINK
-#include <boost/test/unit_test.hpp>
+#include "doctest.h"
 #include "capd/capdlib.h"
 #include "capd/map/Map.hpp"
 #include "capd/diffAlgebra/Jet.hpp"
@@ -32,7 +31,8 @@ DJet getIdExpected();
 DJet getSwapExpected();
 extern const char formula[];
 
-BOOST_AUTO_TEST_SUITE(SetMaskSuite)
+TEST_SUITE_BEGIN("SetMaskSuite");
+namespace SetMaskSuite {
 
 // directional derivatives -----------------------------------------------------------
 
@@ -53,19 +53,19 @@ void directionalDerivativesTest(DMap& f, DJet expected){
   doTest(f,m,expected);
 }
 
-BOOST_AUTO_TEST_CASE(xdirPolyTest)
+TEST_CASE("xdirPolyTest")
 {
   DMap f(formula,3);
   directionalDerivativesTest(f,getPolyExpected());
 }
 
-BOOST_AUTO_TEST_CASE(xdirIdTest)
+TEST_CASE("xdirIdTest")
 {
   DMap f("var:x,y,z;fun:x,y;",3);
   directionalDerivativesTest(f,getIdExpected());
 }
 
-BOOST_AUTO_TEST_CASE(xdirSwapTest)
+TEST_CASE("xdirSwapTest")
 {
   DMap f("var:x,y,z;fun:y,x;",3);
   directionalDerivativesTest(f,getSwapExpected());
@@ -90,19 +90,19 @@ void mixedDerivativesTest(DMap& f, DJet expected){
   doTest(f,m,expected);
 }
 
-BOOST_AUTO_TEST_CASE(xmixPolyTest)
+TEST_CASE("xmixPolyTest")
 {
   DMap f(formula,3);
   mixedDerivativesTest(f,getPolyExpected());
 }
 
-BOOST_AUTO_TEST_CASE(xmixIdTest)
+TEST_CASE("xmixIdTest")
 {
   DMap f("var:x,y,z;fun:x,y;",3);
   mixedDerivativesTest(f,getIdExpected());
 }
 
-BOOST_AUTO_TEST_CASE(xmixSwapTest)
+TEST_CASE("xmixSwapTest")
 {
   DMap f("var:x,y,z;fun:y,x;",3);
   mixedDerivativesTest(f,getSwapExpected());
@@ -130,23 +130,24 @@ void overwriteMaskTest(DMap& f, DJet expected){
   doTest(f,m,expected);
 }
 
-BOOST_AUTO_TEST_CASE(xoverPolyTest)
+TEST_CASE("xoverPolyTest")
 {
   DMap f(formula,3);
   overwriteMaskTest(f,getPolyExpected());
 }
 
-BOOST_AUTO_TEST_CASE(xoverIdTest)
+TEST_CASE("xoverIdTest")
 {
   DMap f("var:x,y,z;fun:x,y;",3);
   overwriteMaskTest(f,getIdExpected());
 }
 
-BOOST_AUTO_TEST_CASE(xoverSwapTest)
+TEST_CASE("xoverSwapTest")
 {
   DMap f("var:x,y,z;fun:y,x;",3);
   overwriteMaskTest(f,getSwapExpected());
 }
 
 
-BOOST_AUTO_TEST_SUITE_END()
+} // namespace SetMaskSuite
+TEST_SUITE_END();

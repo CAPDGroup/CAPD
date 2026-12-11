@@ -1,3 +1,3 @@
-build_boost_test_executable(CnSolverTest
+build_doctest_executable(CnSolverTest
     HighOrderTest.cpp
     runTests.cpp)

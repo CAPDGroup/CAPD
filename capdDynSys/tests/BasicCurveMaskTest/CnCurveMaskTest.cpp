@@ -1,5 +1,4 @@
-#define BOOST_TEST_DYN_LINK
-#define BOOST_TEST_MODULE CnMaskTest
+#define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
 #include "compare.h"
 
 // compare numerical solution to exact solution
@@ -52,9 +51,10 @@ void doTest(std::string vf){
 }
 
 
-BOOST_AUTO_TEST_SUITE(CnTestSuite)
+TEST_SUITE_BEGIN("CnTestSuite");
+namespace CnTestSuite {
 
-BOOST_AUTO_TEST_CASE(xCnTest)
+TEST_CASE("xCnTest")
 {
     // 1. very basic test for nodes: NODE_MUL, UNARY_MINUS, NODE_ADD
     doTest("var:x,y,z;fun:-y*(x*x+y*y),x*(x*x+y*y),(x*x+y*y)*z;");
@@ -203,4 +203,5 @@ BOOST_AUTO_TEST_CASE(xCnTest)
     doTest("time:t;var:x,y,z;fun:-y*(x*x+y*y),(t+1)^4-(t^4+4*t*t*t+6*t*t+4*t+1)+x*(x*x+y*y),(x*x+y*y)*z;");
 }
 
-BOOST_AUTO_TEST_SUITE_END()
+} // namespace CnTestSuite
+TEST_SUITE_END();

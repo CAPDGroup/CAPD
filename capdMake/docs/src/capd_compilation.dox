@@ -47,7 +47,7 @@ Available CAPD-specific options are:
 -#  <code>--DCAPD_BUILD_EXAMPLES=<true|false></code> - specifies wheter example programs should be built or not. Default value is \b false.
 
 -#  <code>--DCAPD_BUILD_TESTS=<true|false></code> - specifies whether test programs should be built or not. Default value is \b false.
-\note Most of the tests are written using Boost test suite. Hence, in order to compile them boost unit test library should be installed in the system -- see \ref capd_requirements "System Requirements".
+\note The tests use the <a href="https://github.com/doctest/doctest">doctest</a> framework, which is distributed with CAPD (a single header in <code>capdExt/doctest</code>), so no additional library is needed to build them.
 
 -#  <code>--DCAPD_BUILD_ALL=<true|false></code> - turns on/off building both examples and tests. Default value is \b false, that is building examples and tests depends on setting <code>CAPD_BUILD_EXAMPLES</code> and <code>CAPD_BUILD_TESTS</code>, respectively.
 

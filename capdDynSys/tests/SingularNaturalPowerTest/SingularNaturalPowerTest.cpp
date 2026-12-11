@@ -1,8 +1,7 @@
-#define BOOST_TEST_MODULE SingularNaturalPowTest
-#define BOOST_TEST_DYN_LINK
+#define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
 
 #include <iostream>
-#include <boost/test/unit_test.hpp>
+#include "doctest.h"
 #include "capd/capdlib.h"
 using namespace capd;
 
@@ -15,7 +14,7 @@ constexpr long double tol = 1e-13;
 template<class E, class I>
 void check(I b, I e, E r){
   for(;b!=e;++b,++r)
-    BOOST_CHECK_SMALL(*b-*r,tol);
+    CHECK(std::abs(*b-*r) <= tol);
 }
 
 struct TestData{
@@ -179,9 +178,10 @@ void makeCnTest(std::string f1, std::string f2, int order, LDVector u){
 // tests of plain double computations: they need round to nearest, while TIGHT keeps the FPU in round up
 #include "capd/rounding/DoubleRounding.h"
 struct NearestRoundingFixture { capd::rounding::ScopedRounding nearest; };
-BOOST_FIXTURE_TEST_SUITE(TestSuite, NearestRoundingFixture)
+TEST_SUITE_BEGIN("TestSuite");
+namespace TestSuite {
 
-BOOST_AUTO_TEST_CASE(xC0TimeTest)
+TEST_CASE_FIXTURE(NearestRoundingFixture, "xC0TimeTest")
 {
   std::cout << "xC0TimeTest" << std::endl;
   // here we test Power of t^c
@@ -191,7 +191,7 @@ BOOST_AUTO_TEST_CASE(xC0TimeTest)
              );
 }
 
-BOOST_AUTO_TEST_CASE(xC0FunTimeTest)
+TEST_CASE_FIXTURE(NearestRoundingFixture, "xC0FunTimeTest")
 {
   std::cout << "xC0FunTimeTest" << std::endl;
   // here we test Power of f(t)^c, only
@@ -209,7 +209,7 @@ BOOST_AUTO_TEST_CASE(xC0FunTimeTest)
              );
 }
 
-BOOST_AUTO_TEST_CASE(xC0Test)
+TEST_CASE_FIXTURE(NearestRoundingFixture, "xC0Test")
 {
   std::cout << "xC0Test" << std::endl;
   // here we test Power of t^c, only
@@ -219,7 +219,7 @@ BOOST_AUTO_TEST_CASE(xC0Test)
              );
 }
 
-BOOST_AUTO_TEST_CASE(xC1Test)
+TEST_CASE_FIXTURE(NearestRoundingFixture, "xC1Test")
 {
   std::cout << "xC1Test" << std::endl;
   // here we test Power of t^c, only
@@ -229,7 +229,7 @@ BOOST_AUTO_TEST_CASE(xC1Test)
              );
 }
 
-BOOST_AUTO_TEST_CASE(xCnTest)
+TEST_CASE_FIXTURE(NearestRoundingFixture, "xCnTest")
 {
   std::cout << "xCnTest" << std::endl;
   // here we test Power of t^c, only
@@ -239,4 +239,5 @@ BOOST_AUTO_TEST_CASE(xCnTest)
              );
 }
 
-BOOST_AUTO_TEST_SUITE_END()
+} // namespace TestSuite
+TEST_SUITE_END();

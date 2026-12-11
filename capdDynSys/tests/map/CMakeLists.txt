@@ -1,4 +1,4 @@
-build_boost_test_executable(mapTest
+build_doctest_executable(mapTest
     mapTest.cpp
     acosTest.cpp
     asinTest.cpp

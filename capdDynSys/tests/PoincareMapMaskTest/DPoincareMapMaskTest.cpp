@@ -1,8 +1,7 @@
-#define BOOST_TEST_MODULE DPoincareMapMaskTest
-#define BOOST_TEST_DYN_LINK
+#define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
 
 #include <iostream>
-#include <boost/test/unit_test.hpp>
+#include "doctest.h"
 #include "capd/capdlib.h"
 #include "capd/normalForms/planarMaps.hpp"
 
@@ -44,13 +43,13 @@ DJet J1(3,3,3), J2(3,3,3), J(3,3,3);
 template<class E, class O>
 void check(O b, O e, E r){
   for(;b!=e;++b,++r)
-    BOOST_CHECK_SMALL(*b-*r,tol);
+    CHECK(std::abs(*b-*r) <= tol);
 }
 
 template<class I>
 void check(I b, I e){
   for(;b!=e;++b)
-    BOOST_CHECK_EQUAL(*b,0.);
+    CHECK_EQ(*b, 0.);
 }
 
 // --------------------------------------------------------------
@@ -189,9 +188,10 @@ void doTest(){
 // tests of plain double computations: they need round to nearest, while TIGHT keeps the FPU in round up
 #include "capd/rounding/DoubleRounding.h"
 struct NearestRoundingFixture { capd::rounding::ScopedRounding nearest; };
-BOOST_FIXTURE_TEST_SUITE(TestSuite, NearestRoundingFixture)
+TEST_SUITE_BEGIN("TestSuite");
+namespace TestSuite {
 
-BOOST_AUTO_TEST_CASE(xC1Test)
+TEST_CASE_FIXTURE(NearestRoundingFixture, "xC1Test")
 {
   // test based on reversibility of the system
   doTest<DPoincareMap,  C1Test>();
@@ -199,14 +199,14 @@ BOOST_AUTO_TEST_CASE(xC1Test)
   doTest<DCnPoincareMap,C1Test>();
 }
 
-BOOST_AUTO_TEST_CASE(xC2Test)
+TEST_CASE_FIXTURE(NearestRoundingFixture, "xC2Test")
 {
   // test based on reversibility of the system
   doTest<DC2PoincareMap,C2Test>();
   doTest<DCnPoincareMap,C2Test>();
 }
 
-BOOST_AUTO_TEST_CASE(xCnTest)
+TEST_CASE_FIXTURE(NearestRoundingFixture, "xCnTest")
 {
   // test based on reversibility of the system
   doTest<DCnPoincareMap,CnTest>();
@@ -246,15 +246,15 @@ void normalFormTest(LDCnPoincareMap& pm){
   std::cout << nForm[1] << ", " << nForm[2] << std::endl;
 #ifdef __USE_TIGHT__
   // TIGHT build: larger rounding noise of plain floating point computations
-  BOOST_CHECK_SMALL(nForm[1].imag(),1e-13);
-  BOOST_CHECK_SMALL(nForm[2].imag(),1e-11);
+  CHECK(std::abs(nForm[1].imag()) <= 1e-13);
+  CHECK(std::abs(nForm[2].imag()) <= 1e-11);
 #else
-  BOOST_CHECK_SMALL(nForm[1].imag(),1e-14);
-  BOOST_CHECK_SMALL(nForm[2].imag(),2e-12);
+  CHECK(std::abs(nForm[1].imag()) <= 1e-14);
+  CHECK(std::abs(nForm[2].imag()) <= 2e-12);
 #endif
 }
 
-BOOST_AUTO_TEST_CASE(xNormalFormTest)
+TEST_CASE_FIXTURE(NearestRoundingFixture, "xNormalFormTest")
 {
   // Birkhoff Normal Form at an elliptic periodic point is computed using complex numbers.
   // Form the theory it is known that the coefficients are reals.
@@ -271,4 +271,5 @@ BOOST_AUTO_TEST_CASE(xNormalFormTest)
   normalFormTest(pm);
 }
 
-BOOST_AUTO_TEST_SUITE_END()
+} // namespace TestSuite
+TEST_SUITE_END();

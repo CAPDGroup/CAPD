@@ -8,12 +8,11 @@ The CAPD::DynSys uses very standard tools and libraries, only.
 - \b pkg-config
 - \b git or \b unzip (depending if you prefer to clone CAPD git repository or unzip an arvchive with stable CAPD release)
 - To enable <b>multiple precision</b> support in the CAPD, the libraries \b gmp and \b mpfr are required. <br/>
-- We recommend to install [**Boost**](http://www.boost.org) library (header files and binaries).
   
 On Ubuntu and Debian systems one can install all above libraries but the compiler by  
 
 \code
-sudo apt-get install libgmp-dev libmpfr-dev libboost-all-dev git cmake autoconf libtool
+sudo apt-get install libgmp-dev libmpfr-dev git cmake autoconf libtool
 \endcode
 
 The CAPD package was tested on Linux distributions: Debian, Ubuntu.
@@ -70,7 +69,7 @@ and within Linux console for Windows install all tools required for the Linux sy
 
    -  In Terminal execute the following commands:
       \code{.sh}
-      brew install pkg-config make autoconf cmake boost git
+      brew install pkg-config make autoconf cmake git
       \endcode
 
    - To use multiple precision in CAPD execute

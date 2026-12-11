@@ -15,8 +15,7 @@
 // distributed under the terms of the GNU General Public License.
 // Consult  http://capd.ii.uj.edu.pl/ for details.
 
-#define BOOST_TEST_DYN_LINK
-#include <boost/test/unit_test.hpp>
+#include "doctest.h"
 #include "capd/capdlib.h"
 #include "capd/map/Map.hpp"
 #include "capd/diffAlgebra/Jet.hpp"
@@ -32,7 +31,8 @@ DJet getIdExpected();
 DJet getSwapExpected();
 extern const char formula[];
 
-BOOST_AUTO_TEST_SUITE(AddMaskSuite)
+TEST_SUITE_BEGIN("AddMaskSuite");
+namespace AddMaskSuite {
 
 // directional derivatives -----------------------------------------------------------
 
@@ -58,19 +58,19 @@ void addDirectionalDerivativesTest(DMap& f, DJet expected){
   doTest(f,m,expected);
 }
 
-BOOST_AUTO_TEST_CASE(xaddDirPolyTest)
+TEST_CASE("xaddDirPolyTest")
 {
   DMap f(formula,3);
   addDirectionalDerivativesTest(f,getPolyExpected());
 }
 
-BOOST_AUTO_TEST_CASE(xaddDirIdTest)
+TEST_CASE("xaddDirIdTest")
 {
   DMap f("var:x,y,z;fun:x,y;",3);
   addDirectionalDerivativesTest(f,getIdExpected());
 }
 
-BOOST_AUTO_TEST_CASE(xaddDirSwapTest)
+TEST_CASE("xaddDirSwapTest")
 {
   DMap f("var:x,y,z;fun:y,x;",3);
   addDirectionalDerivativesTest(f,getSwapExpected());
@@ -100,22 +100,23 @@ void addMixedDerivativesTest(DMap& f, DJet expected){
   doTest(f,m,expected);
 }
 
-BOOST_AUTO_TEST_CASE(xaddMixPolyTest)
+TEST_CASE("xaddMixPolyTest")
 {
   DMap f(formula,3);
   addMixedDerivativesTest(f,getPolyExpected());
 }
 
-BOOST_AUTO_TEST_CASE(xaddMixIdTest)
+TEST_CASE("xaddMixIdTest")
 {
   DMap f("var:x,y,z;fun:x,y;",3);
   addMixedDerivativesTest(f,getIdExpected());
 }
 
-BOOST_AUTO_TEST_CASE(xaddMixSwapTest)
+TEST_CASE("xaddMixSwapTest")
 {
   DMap f("var:x,y,z;fun:y,x;",3);
   addMixedDerivativesTest(f,getSwapExpected());
 }
 
-BOOST_AUTO_TEST_SUITE_END()
+} // namespace AddMaskSuite
+TEST_SUITE_END();

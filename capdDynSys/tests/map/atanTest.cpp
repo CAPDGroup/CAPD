@@ -15,9 +15,9 @@
 // distributed under the terms of the GNU General Public License.
 // Consult  http://capd.ii.uj.edu.pl/ for details.
 
-//#define BOOST_TEST_MODULE atanTest
 #include "compare.h"
-BOOST_AUTO_TEST_SUITE(atanSuite)
+TEST_SUITE_BEGIN("atanSuite");
+namespace atanSuite {
 
 std::vector<double> computeAtanDer(MapType::VectorType & u){
   double x = u[0].leftBound();
@@ -33,7 +33,7 @@ std::vector<double> computeAtanDer(MapType::VectorType & u){
 }
 
 
-BOOST_AUTO_TEST_CASE(xatan)
+TEST_CASE("xatan")
 {
   std::string txt = "var:x,y;fun:atan(x*y);",
               msg = "Function \"" + txt + "\"  x = " ;
@@ -69,7 +69,7 @@ void _f(Node /*t*/, Node in[], int /*dimIn*/, Node out[], int /*dimOut*/, Node /
   out[0] = 2*atan(in[0]*in[1]/(1+sqrt(1+sqr(in[0]*in[1]))));
 }
 
-BOOST_AUTO_TEST_CASE(xatannode)
+TEST_CASE("xatannode")
 {
   std::string msg = "Function \"2*atan(xy/(1+sqrt(1+sqr(xy))))\"  u = " ;
   MapType f(_f,2,1,0,5);
@@ -92,4 +92,5 @@ BOOST_AUTO_TEST_CASE(xatannode)
   compareResults(expected, df, msg+"(0.0,0.0)");
 }
 
-BOOST_AUTO_TEST_SUITE_END()
+} // namespace atanSuite
+TEST_SUITE_END();

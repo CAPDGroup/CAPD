@@ -3,10 +3,8 @@
 #include <iostream>
 #include <iomanip>
 #include <cmath>
-#define BOOST_TEST_MODULE IComplexTest
-#define BOOST_TEST_DYN_LINK
-//#include <boost/test/test_case_template.hpp>
-#include <boost/test/unit_test.hpp>
+#define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
+#include "doctest.h"
 
 //#include "capd/rounding/DoubleRounding.h"
 //#include "capd/intervals/DoubleInterval.h"
@@ -18,30 +16,31 @@ using namespace std;
 using IComplex = capd::fields::Complex<capd::interval>;
 using interval = capd::interval;
 
-BOOST_AUTO_TEST_SUITE(IComplexTest)
+TEST_SUITE_BEGIN("IComplexTest");
+namespace IComplexTest {
 
-BOOST_AUTO_TEST_CASE(placeholder) {}
+TEST_CASE("placeholder") {}
 
-BOOST_AUTO_TEST_CASE(constructorsTest)
+TEST_CASE("constructorsTest")
 {
   IComplex a;
-  BOOST_CHECK_EQUAL(a.real(), interval(0.0,0.0));
-  BOOST_CHECK_EQUAL(a.imag(), interval(0.0,0.0));
+  CHECK_EQ(a.real(), interval(0.0,0.0));
+  CHECK_EQ(a.imag(), interval(0.0,0.0));
   IComplex b(1.0);
-  BOOST_CHECK_EQUAL(b.real(), interval(1.0));
-  BOOST_CHECK_EQUAL(b.imag(), interval(0.0));
+  CHECK_EQ(b.real(), interval(1.0));
+  CHECK_EQ(b.imag(), interval(0.0));
   IComplex  c(2.0, 3.0);
-  BOOST_CHECK_EQUAL(c.real(), interval(2.0,2.0));
-  BOOST_CHECK_EQUAL(c.imag(), interval(3.0,3.0));
+  CHECK_EQ(c.real(), interval(2.0,2.0));
+  CHECK_EQ(c.imag(), interval(3.0,3.0));
   IComplex  d(c);
-  BOOST_CHECK_EQUAL(d.real(), interval(2.0,2.0));
-  BOOST_CHECK_EQUAL(d.imag(), interval(3.0,3.0));
+  CHECK_EQ(d.real(), interval(2.0,2.0));
+  CHECK_EQ(d.imag(), interval(3.0,3.0));
   IComplex  e({2.5, 3.0},{3.0, 5.0});
-  BOOST_CHECK_EQUAL(e.real(), interval(2.5,3.0));
-  BOOST_CHECK_EQUAL(e.imag(), interval(3.0,5.0));
+  CHECK_EQ(e.real(), interval(2.5,3.0));
+  CHECK_EQ(e.imag(), interval(3.0,5.0));
 }
  
-BOOST_AUTO_TEST_CASE( operatorsTest)
+TEST_CASE("operatorsTest")
 {
   interval a{1.0, 4.0},
            b{2.0, 5.0},
@@ -53,30 +52,30 @@ BOOST_AUTO_TEST_CASE( operatorsTest)
 
   {
 	IComplex z = x+y;
-	BOOST_CHECK_EQUAL(z.real(), a + c);
-	BOOST_CHECK_EQUAL(z.imag(), b + d);
+	CHECK_EQ(z.real(), a + c);
+	CHECK_EQ(z.imag(), b + d);
   }
 
   {
 	IComplex z = x-y;
-	BOOST_CHECK_EQUAL(z.real(), a - c);
-	BOOST_CHECK_EQUAL(z.imag(), b - d);
+	CHECK_EQ(z.real(), a - c);
+	CHECK_EQ(z.imag(), b - d);
   }
 
   {
 	IComplex z = x*y;
-	BOOST_CHECK_EQUAL(z.real(), a*c-b*d);
-	BOOST_CHECK_EQUAL(z.imag(), a*d + b*c);
+	CHECK_EQ(z.real(), a*c-b*d);
+	CHECK_EQ(z.imag(), a*d + b*c);
   }
   {
 	IComplex z = x/y;
-//	BOOST_CHECK_EQUAL(z.real(), a*c-b*d);
-//	BOOST_CHECK_EQUAL(z.imag(), a*d + b*c);
+//	CHECK_EQ(z.real(), a*c-b*d);
+//	CHECK_EQ(z.imag(), a*d + b*c);
   }
 
 }
 
-BOOST_AUTO_TEST_CASE( operatorsTest2)
+TEST_CASE("operatorsTest2")
 {
   interval a{2.0, 4.0},
 	  b{0.0, 0.0},
@@ -88,46 +87,46 @@ BOOST_AUTO_TEST_CASE( operatorsTest2)
 
   {
 	IComplex z = x+y;
-	BOOST_CHECK_EQUAL(z.real(), a + c);
-	BOOST_CHECK_EQUAL(z.imag(), b + d);
+	CHECK_EQ(z.real(), a + c);
+	CHECK_EQ(z.imag(), b + d);
   }
 
   {
 	IComplex z = x-y;
-	BOOST_CHECK_EQUAL(z.real(), a - c);
-	BOOST_CHECK_EQUAL(z.imag(), b - d);
+	CHECK_EQ(z.real(), a - c);
+	CHECK_EQ(z.imag(), b - d);
   }
 
   {
 	IComplex z = x*y;
-	BOOST_CHECK_EQUAL(z.real(), a*c-b*d);
-	BOOST_CHECK_EQUAL(z.imag(), a*d + b*c);
+	CHECK_EQ(z.real(), a*c-b*d);
+	CHECK_EQ(z.imag(), a*d + b*c);
   }
   {
 	IComplex z = x/y;
-    BOOST_CHECK(z.real().contains(interval{1.0,2.0}) );
-    BOOST_CHECK(z.imag().contains(interval{0.0}));
+    CHECK(z.real().contains(interval{1.0,2.0}));
+    CHECK(z.imag().contains(interval{0.0}));
   }
 
 }
-BOOST_AUTO_TEST_CASE( functionsTest)
+TEST_CASE("functionsTest")
 {
 }
 
-BOOST_AUTO_TEST_CASE( powerTest)
+TEST_CASE("powerTest")
 {
   IComplex a{2.0, 0.0};
   double expected_real_part = 1.0 / 1024;
   for(int i=-10; i<10; i++){
-  	BOOST_CHECK_EQUAL(power(a,i), IComplex(expected_real_part, 0.0));
+  	CHECK_EQ(power(a,i), IComplex(expected_real_part, 0.0));
         std::cout << power(a,i) << std::endl;
 
       expected_real_part *= 2;
   }
   IComplex b{0.0, 1.0};
-  BOOST_CHECK_EQUAL(power(b,2), IComplex(-1.0, 0.0));
-  BOOST_CHECK_EQUAL(power(b,3), IComplex(0.0, -1.0));
-  BOOST_CHECK_EQUAL(power(b,4), IComplex(1.0, 0.0));
+  CHECK_EQ(power(b,2), IComplex(-1.0, 0.0));
+  CHECK_EQ(power(b,3), IComplex(0.0, -1.0));
+  CHECK_EQ(power(b,4), IComplex(1.0, 0.0));
 }
 
   void test2(
@@ -144,11 +143,11 @@ BOOST_AUTO_TEST_CASE( powerTest)
       IComplex z(r * interval(cos(x)), r * interval(sin(x)));
       auto a = arg(z);
 
-      BOOST_CHECK((a.contains(x)) or ((a + 2 * interval::pi()).contains(x)) or ((a - 2 * interval::pi()).contains(x)));
+      CHECK(((a.contains(x)) or ((a + 2 * interval::pi()).contains(x)) or ((a - 2 * interval::pi()).contains(x))));
     }
   }
 
-  BOOST_AUTO_TEST_CASE(Atan2Test)
+  TEST_CASE("Atan2Test")
   {
     test2(0.1);
     test2(0.1, 0.1, interval(0.000000001, 1.0));
@@ -157,4 +156,5 @@ BOOST_AUTO_TEST_CASE( powerTest)
     test2(0.2);
   }
 
-BOOST_AUTO_TEST_SUITE_END()
+} // namespace IComplexTest
+TEST_SUITE_END();

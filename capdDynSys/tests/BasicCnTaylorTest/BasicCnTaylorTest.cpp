@@ -13,12 +13,11 @@
 // distributed under the terms of the GNU General Public License.
 // Consult  http://capd.ii.uj.edu.pl/ for details.
 
-#define BOOST_TEST_MODULE BasicCnTaylorTest
-#define BOOST_TEST_DYN_LINK
+#define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
 
 #include <iostream>
 #include <iterator>
-#include <boost/test/unit_test.hpp>
+#include "doctest.h"
 #include "capd/capdlib.h"
 using namespace capd;
 using namespace std;
@@ -85,7 +84,7 @@ void checkSmall(iterator1 b, iterator1 e, iterator2 i, double errorTolerance)
 {
   for(;b!=e;++b,++i) 
   {
-    BOOST_CHECK_SMALL(*b-*i,errorTolerance);
+    CHECK(std::abs(*b-*i) <= errorTolerance);
   }
 }
 
@@ -102,7 +101,7 @@ void checkSmall(const DVector& x, const DMatrix& der, const DHessian& h, double 
     for(size_type j=0;j<h.dimension();++j)
       for(size_type c=j;c<h.dimension();++c,++p)
       {
-        BOOST_CHECK_SMALL(*p-h(i,j,c),errorTolerance);
+        CHECK(std::abs(*p-h(i,j,c)) <= errorTolerance);
       }
 }
 
@@ -189,10 +188,11 @@ void doTest(std::string vfFormula)
 // tests of plain double computations: they need round to nearest, while TIGHT keeps the FPU in round up
 #include "capd/rounding/DoubleRounding.h"
 struct NearestRoundingFixture { capd::rounding::ScopedRounding nearest; };
-BOOST_FIXTURE_TEST_SUITE(TestSuite, NearestRoundingFixture)
+TEST_SUITE_BEGIN("TestSuite");
+namespace TestSuite {
 
 
-BOOST_AUTO_TEST_CASE(x1VarMulTime)
+TEST_CASE_FIXTURE(NearestRoundingFixture, "x1VarMulTime")
 {
   // 1. very basic test for nodes: NODE_MUL, UNARY_MINUS, NODE_ADD
   doTest("var:x,y,z;fun:-y*(x*x+y*y),x*(x*x+y*y),(x*x+y*y)*z;");
@@ -214,7 +214,7 @@ BOOST_AUTO_TEST_CASE(x1VarMulTime)
   doTest("time:t;var:x,y,z;fun:-y*(x*x+y*y),2*x*(x*x+y*y)*0.5,(x*x+y*y)*z;");
 }
 
-BOOST_AUTO_TEST_CASE(x2Div)
+TEST_CASE_FIXTURE(NearestRoundingFixture, "x2Div")
 {
   // 10. DIV
   doTest("time:t;var:x,y,z;fun:-y*(1/y)*y*(x*x+y*y),x*(x*x+y*y)*((x*x+y*y+1)/(x*x+y*y+10))*((x*x+y*y+10)/(x*x+y*y+1)),(x*x+y*y)*z;");
@@ -236,7 +236,7 @@ BOOST_AUTO_TEST_CASE(x2Div)
   doTest("time:t;var:x,y,z;fun:-(7/5)*y*(x*x+y*y)*(5/7),x*(x*x+y*y),(x*x+y*y)*z;");
 }
 
-BOOST_AUTO_TEST_CASE(x2ExpLog)
+TEST_CASE_FIXTURE(NearestRoundingFixture, "x2ExpLog")
 {
   // 21. EXP
   doTest("time:t;var:x,y,z;fun:-y*(x*x+y*y),x*(x*x+y*y),(x*x+y*y)*z+exp(x+y)-exp(x)*exp(y);");
@@ -256,7 +256,7 @@ BOOST_AUTO_TEST_CASE(x2ExpLog)
   doTest("time:t;var:x,y,z;fun:-y*(x*x+y*y),x*(x*x+y*y),(x*x+y*y)*z+log((t+1)^2)-2*log(t+1);");
 }
 
-BOOST_AUTO_TEST_CASE(x3SqrSqrt)
+TEST_CASE_FIXTURE(NearestRoundingFixture, "x3SqrSqrt")
 {
   // 31. SQR 
   doTest("var:x,y,z;fun:-y*(x^2+y^2),x*(x^2+y^2),(x^2+y^2)*z;");
@@ -276,7 +276,7 @@ BOOST_AUTO_TEST_CASE(x3SqrSqrt)
   doTest("time:t;var:x,y,z;fun:t+1-sqrt(t^2+2*t+1)-y*(x*x+y*y),x*(x*x+y*y),(x*x+y*y)*z;");
 }
 
-BOOST_AUTO_TEST_CASE(x4Pow)
+TEST_CASE_FIXTURE(NearestRoundingFixture, "x4Pow")
 {
   // 41. POW
   doTest("var:x,y,z;fun:-y*(x*x+y*y),x*(x*x+y*y),(x*x+y*y)*z+(sqr(1/sqr(5+x*x+y*y)))^0.25-1/(5+x*x+y*y);");
@@ -288,7 +288,7 @@ BOOST_AUTO_TEST_CASE(x4Pow)
   doTest("time:t;var:x,y,z;fun:-y*(x*x+y*y),t+1-(t*t*t*t+4*t*t*t+6*t*t+4*t+1)^0.25+x*(x*x+y*y),(x*x+y*y)*z;");
 }
 
-BOOST_AUTO_TEST_CASE(x5SinCos)
+TEST_CASE_FIXTURE(NearestRoundingFixture, "x5SinCos")
 {
   // 51. SIN/COS
   doTest("time:t;var:x,y,z;fun:-y*(x*x+y*y),x*(x*x+y*y),(x*x+y*y)*z+sin(x+y)-sin(x)*cos(y)-sin(y)*cos(x);");
@@ -300,7 +300,7 @@ BOOST_AUTO_TEST_CASE(x5SinCos)
   doTest("time:t;var:x,y,z;fun:-y*(x*x+y*y),x*(x*x+y*y),(x*x+y*y)*z+sin(2*t)-2*sin(t)*cos(t);");
 }
 
-BOOST_AUTO_TEST_CASE(x5Atan)
+TEST_CASE_FIXTURE(NearestRoundingFixture, "x5Atan")
 {
   // 55. ATAN
   doTest("time:t;var:x,y,z;fun:-y*(x*x+y*y),x*(x*x+y*y),(x*x+y*y)*z+sin(atan(x*y+1))/cos(atan(x*y+1))-x*y-1;");
@@ -312,7 +312,7 @@ BOOST_AUTO_TEST_CASE(x5Atan)
   doTest("time:t;var:x,y,z;fun:-y*(x*x+y*y),x*(x*x+y*y),(x*x+y*y)*z+atan(t)-2*atan(t/(1+sqrt(1+t*t)));");
 }
 
-BOOST_AUTO_TEST_CASE(x6ASinACos)
+TEST_CASE_FIXTURE(NearestRoundingFixture, "x6ASinACos")
 {
   // 61. ASIN
   doTest("time:t;var:x,y,z;fun:-y*(x*x+y*y),x*(x*x+y*y),(x*x+y*y)*z+asin(1/(x^2+2*y^2+2))-2*atan((1/(x^2+2*y^2+2))/(1+sqrt(1-1/(x^2+2*y^2+2)^2)));");
@@ -332,7 +332,7 @@ BOOST_AUTO_TEST_CASE(x6ASinACos)
   doTest("time:t;var:x,y,z;fun:-y*(x*x+y*y),x*(x*x+y*y),(x*x+y*y)*z+atan(t)-acos(1/sqrt(1+t^2));");
 }
 
-BOOST_AUTO_TEST_CASE(x7CubeQuartic)
+TEST_CASE_FIXTURE(NearestRoundingFixture, "x7CubeQuartic")
 {
   // 71. CUBE
   doTest("var:x,y,z;fun:-y*(x*x+y*y),x*(x*x+y*y),(x*x+y*y)*z+1/(sqr(5+x*x+y*y))^3-(5+x*x+y*y)^(-6);");
@@ -353,6 +353,7 @@ BOOST_AUTO_TEST_CASE(x7CubeQuartic)
   doTest("time:t;var:x,y,z;fun:-y*(x*x+y*y),(t+1)^4-(t^4+4*t*t*t+6*t*t+4*t+1)+x*(x*x+y*y),(x*x+y*y)*z;");
 }
 
-BOOST_AUTO_TEST_SUITE_END()
+} // namespace TestSuite
+TEST_SUITE_END();
 
 /// @}

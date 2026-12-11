@@ -16,7 +16,7 @@
 #ifndef CAPD_CENTEREDAFFINESETSPECYFIC_HPP
 #define CAPD_CENTEREDAFFINESETSPECYFIC_HPP
 
-BOOST_AUTO_TEST_CASE(test_constructor_x_r){
+TEST_CASE("test_constructor_x_r"){
   SetType::VectorType x(2);
   x[0] = SetType::ScalarType(-1,1); x[1] = SetType::ScalarType(-2,-2);
   SetType::VectorType r(2);
@@ -24,10 +24,10 @@ BOOST_AUTO_TEST_CASE(test_constructor_x_r){
 
   SetType T(x,r);
   x[0] = 0.; x[1] = 0;
-  BOOST_CHECK_EQUAL(x,T.get_x());
+  CHECK_EQ(x, T.get_x());
   r[0]= SetType::ScalarType(-4,4);
   r[1]= SetType::ScalarType(-1,1);
-  BOOST_CHECK_EQUAL(r,T.get_r());
+  CHECK_EQ(r, T.get_r());
 }
 #endif // CAPD_CENTEREDAFFINESETSPECYFIC_HPP
 /// @}

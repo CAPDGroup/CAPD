@@ -4,9 +4,8 @@
 #include "capd/capdlib.h"
 using namespace capd;
 
-#define BOOST_TEST_DYN_LINK
 
-#include <boost/test/unit_test.hpp>
+#include "doctest.h"
 
 
 template<class S, class TM>
@@ -29,7 +28,7 @@ void doC0test(TM& tm, IVector x){
   z[0] = -z[0];
 
   // we should obtain identity map
-  BOOST_REQUIRE_MESSAGE(subset(x,z),"x=" << x << ", z=" << z);
+  REQUIRE_MESSAGE(subset(x,z), "x=" << x << ", z=" << z);
 }
 
 template<class S, class TM>
@@ -60,8 +59,8 @@ void doC1test(TM& tm, IVector x){
   D = R*D;
 
   // we should obtain identity map
-  BOOST_REQUIRE_MESSAGE(subset(x,z),"x=" << x << ", z=" << z);
-  BOOST_REQUIRE_MESSAGE(subset(IMatrix::Identity(3),D),"D=" << D);
+  REQUIRE_MESSAGE(subset(x,z), "x=" << x << ", z=" << z);
+  REQUIRE_MESSAGE(subset(IMatrix::Identity(3),D), "D=" << D);
 }
 
 template<class S, class TM>
@@ -97,9 +96,9 @@ void doC2test(TM& tm, IVector x){
   H = R*H;
 
   // we should obtain identity map
-  BOOST_REQUIRE_MESSAGE(subset(x,z),"x=" << x << ", z=" << z);
-  BOOST_REQUIRE_MESSAGE(subset(IMatrix::Identity(3),D),"D=" << D);
-  BOOST_REQUIRE(subset(IHessian(3,3),H));
+  REQUIRE_MESSAGE(subset(x,z), "x=" << x << ", z=" << z);
+  REQUIRE_MESSAGE(subset(IMatrix::Identity(3),D), "D=" << D);
+  REQUIRE(subset(IHessian(3,3),H));
 }
 
 template<class S, class TM>
@@ -131,7 +130,7 @@ void doCntest(TM& tm, IVector x){
   J() = x;
   J.setMatrix(IMatrix::Identity(x.dimension()));
   // we should obtain identity map
-  BOOST_REQUIRE_MESSAGE(subset(J,D),"J=" << J.toString() << ", D=" << D.toString());
+  REQUIRE_MESSAGE(subset(J,D), "J=" << J.toString() << ", D=" << D.toString());
 }
 
 #endif // CAPD_REVERSIVBLE_TEST_H
